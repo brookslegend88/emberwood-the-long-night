@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EMBERWOOD: THE LONG NIGHT</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+  <!-- TITLE SCREEN -->
+  <div id="titleOverlay" class="overlay">
+    <div class="title-header">
+      <div class="title-eyebrow">An Atmospheric Wilderness Survival</div>
+      <div class="title-main">EMBERWOOD</div>
+      <div class="title-sub">THE LONG NIGHT</div>
+      <div class="title-tagline">Three nights. One fire. No second chances.</div>
+    </div>
+    <div class="title-menu">
+      <button id="btnStart" class="btn btn-primary">Start Game</button>
+      <button id="btnHowTo" class="btn">How to Play</button>
+      <button id="btnAudio" class="btn">Audio Settings</button>
+    </div>
+    <div class="title-footer">WASD Move · E Gather / Stoke · Q Eat · Space Attack · B Build · Esc Pause</div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="howToOverlay" class="overlay modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">HOW TO SURVIVE</div>
+      <div class="modal-sub">Endure three escalating nights and light the Rescue Beacon before the final dawn.</div>
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h4>Controls</h4>
+          <div><span class="kbd">WASD / Arrows</span> Move</div>
+          <div><span class="kbd">E</span> Gather / Stoke Fire / Light Beacon</div>
+          <div><span class="kbd">Q</span> Eat Berries (+Hunger, +HP)</div>
+          <div><span class="kbd">Space / Click</span> Spear Strike</div>
+          <div><span class="kbd">B / 1–5</span> Build Menu &amp; Select</div>
+          <div><span class="kbd">R</span> Rotate Wall · <span class="kbd">F</span> Repair · <span class="kbd">X</span> Demolish</div>
+          <div><span class="kbd">Esc</span> Pause / Cancel · <span class="kbd">M</span> Mute</div>
+        </div>
+        <div class="guide-box">
+          <h4>The Three Nights</h4>
+          <div><strong>Day 1 — Awakening:</strong> Gather Wood, Stone, Berries &amp; Fiber. Build a Campfire before dusk; a lone wolf prowls at night.</div>
+          <div style="margin-top:6px"><strong>Day 2 — The Storm:</strong> Rain drains Campfire fuel fast unless protected by a <strong>Shelter</strong>. Build Walls &amp; Spike Traps for multiple wolves.</div>
+          <div style="margin-top:6px"><strong>Day 3 — Long Night:</strong> Blizzard freezes the woods. Build &amp; light the <strong>Rescue Beacon</strong> and survive until Dawn!</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseHowTo" class="btn btn-primary">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO SETTINGS MODAL -->
+  <div id="audioOverlay" class="overlay modal-backdrop hidden">
+    <div class="modal-card" style="width: min(440px, 85%);">
+      <div class="modal-title">AUDIO SETTINGS</div>
+      <div class="modal-sub">Procedural wilderness soundscape &amp; foley</div>
+      <div class="setting-row">
+        <span>Master Volume</span>
+        <input id="volSlider" type="range" min="0" max="100" value="75">
+      </div>
+      <div class="setting-row">
+        <span>Mute All Audio</span>
+        <button id="btnToggleMute" class="btn" style="padding: 6px 14px; font-size: 12px;">Sound: ON</button>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseAudio" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pauseOverlay" class="overlay modal-backdrop hidden">
+    <div class="modal-card" style="width: min(400px, 82%);">
+      <div class="modal-title">PAUSED</div>
+      <div class="modal-sub">The fire waits in silence.</div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+        <button id="btnResume" class="btn btn-primary">Resume</button>
+        <button id="btnPauseHowTo" class="btn">How to Play</button>
+        <button id="btnPauseAudio" class="btn">Audio Settings</button>
+        <button id="btnPauseRestart" class="btn">Restart Run</button>
+        <button id="btnPauseTitle" class="btn">Return to Title</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div id="victoryOverlay" class="overlay modal-backdrop hidden">
+    <div class="modal-card victory-card">
+      <div class="modal-title" style="color:#ffe29e;">DAWN BREAKS — RESCUED</div>
+      <div class="modal-sub" style="color:#dfd0b2;">Your rescue beacon pierced the blizzard. As golden light warms the clearing, help arrives at last.</div>
+      <div id="victoryStats" class="stats-grid"></div>
+      <div class="modal-actions">
+        <button id="btnVictoryRestart" class="btn btn-primary">Play Again</button>
+        <button id="btnVictoryTitle" class="btn">Title Screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEFEAT MODAL -->
+  <div id="defeatOverlay" class="overlay modal-backdrop hidden">
+    <div class="modal-card defeat-card">
+      <div class="modal-title" style="color:#f5a095;">THE FIRE HAS GONE OUT</div>
+      <div id="defeatCause" class="defeat-cause">Succumbed to the wilderness.</div>
+      <div id="defeatStats" class="stats-grid"></div>
+      <div class="modal-actions">
+        <button id="btnDefeatRestart" class="btn btn-primary">Try Again</button>
+        <button id="btnDefeatTitle" class="btn">Title Screen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "1-long-night.jpg",
+    "query": "?shot=longnight&seed=42"
+  },
+  {
+    "name": "2-autumn.jpg",
+    "query": "?shot=autumn&seed=42"
+  },
+  {
+    "name": "3-camp.jpg",
+    "query": "?shot=camp&seed=42"
+  },
+  {
+    "name": "4-storm.jpg",
+    "query": "?shot=storm&seed=42"
+  }
+]
